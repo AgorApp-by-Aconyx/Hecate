@@ -38,7 +38,7 @@ public class SecurityConfig {
     private final JwtAuthenticationEntryPoint unauthorizedHandler;
     private final CustomUserDetailsService userDetailsService;
 
-    @Bean 
+    @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .cors(Customizer.withDefaults())
@@ -48,41 +48,41 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Allow browser's preflight CORS requests
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        
+
                         // Public endpoints authentication
                         .requestMatchers("/api/auth/**").permitAll()
 
                         // Products: read permissions for both roles, write permissions only for ADMIN
-                        .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/carts/**").hasAnyRole("ADMIN", "MEMBER")
+                        .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/carts/**")
+                        .hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.POST, "/api/products/**", "/api/carts/**").hasAnyRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/products/**", "/api/carts/**").hasAnyRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/products/**", "/api/carts/**").hasAnyRole("ADMIN")
 
-                        .anyRequest().authenticated()
-                )
+                        .anyRequest().authenticated())
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 
-    @Bean 
+    @Bean
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(userDetailsService);
         authProvider.setPasswordEncoder(passwordEncoder());
         return authProvider;
     }
 
-    @Bean 
+    @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
 
-    @Bean 
+    @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    @Bean 
+    @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(List.of("http://localhost:5173"));

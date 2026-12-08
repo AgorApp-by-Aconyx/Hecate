@@ -56,18 +56,18 @@ public class RefreshTokenService {
     @Transactional
     public RefreshToken verifyValidity(String token) {
         RefreshToken refreshToken = refreshTokenRepository.findByToken(token)
-            .orElseThrow(() -> new TokenRefreshException("Refresh token not found in the data base"));
+                .orElseThrow(() -> new TokenRefreshException("Refresh token not found in the data base"));
 
-            if (refreshToken.isRevoked()) {
-                throw new TokenRefreshException("The refresh token was revoked. Log in again");
-            }
+        if (refreshToken.isRevoked()) {
+            throw new TokenRefreshException("The refresh token was revoked. Log in again");
+        }
 
-            if (refreshToken.isExpired()) {
-                refreshTokenRepository.delete(refreshToken);
-                throw new TokenRefreshException("The refresh token has expired. Log in again");
-            }
+        if (refreshToken.isExpired()) {
+            refreshTokenRepository.delete(refreshToken);
+            throw new TokenRefreshException("The refresh token has expired. Log in again");
+        }
 
-            return refreshToken;
+        return refreshToken;
     }
 
     @Transactional
