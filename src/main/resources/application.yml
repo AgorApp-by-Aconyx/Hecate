@@ -1,0 +1,26 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: hephaestus
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${POSTGRE_URL_DEV}
+    driver-class-name: 
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+application:
+  security:
+    jwt:
+      # secret HS256 in Base64 (minimum 256 bits)
+      secret-key: ${JWT_SECRET_KEY}
+      expiration: 900000 # 15 minutes in miliseconds
+      refresh-token:
+        expiration: 604800000 # 7 days in miliseconds
