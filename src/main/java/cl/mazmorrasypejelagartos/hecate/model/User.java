@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import cl.mazmorrasypejelagartos.hecate.model.enums.AccountStatus;
 import cl.mazmorrasypejelagartos.hecate.model.enums.Role;
+import cl.mazmorrasypejelagartos.hecate.model.enums.Theme;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -32,7 +33,7 @@ import lombok.Setter;
 public class User implements UserDetails {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true, length = 64)
@@ -51,7 +52,7 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(name = "theme")
-    private String preferredTheme = "light";
+    private Theme preferredTheme = Theme.light;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "account_status", nullable = false, length = 16)
