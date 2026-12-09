@@ -40,6 +40,8 @@ public class AuthService {
                 .refreshToken(refreshToken.getToken())
                 .email(user.getEmail())
                 .role(user.getRole().name())
+                .firstName(user.getFirstName())
+                .preferredTheme(user.getPreferredTheme().name())
                 .build();
     }
 
@@ -55,6 +57,8 @@ public class AuthService {
                 .refreshToken(refreshToken.getToken())
                 .email(user.getEmail())
                 .role(user.getRole().name())
+                .firstName(user.getFirstName())
+                .preferredTheme(user.getPreferredTheme().name())
                 .build();
     }
 

@@ -46,13 +46,13 @@ public class User implements UserDetails {
     @Column(nullable = false, length = 16)
     private Role role;
 
-    @Column(length = 16)
+    @Column(name = "first_name", length = 16)
     private String firstName;
 
     @Enumerated(EnumType.STRING)
     @Builder.Default
     @Column(name = "theme")
-    private Theme preferredTheme = Theme.light;
+    private Theme preferredTheme = Theme.LIGHT;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "account_status", nullable = false, length = 16)
