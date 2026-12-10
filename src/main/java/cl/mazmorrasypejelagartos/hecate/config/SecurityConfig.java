@@ -48,13 +48,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Allow browser's preflight CORS requests
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/error").permitAll()
 
                         // Public endpoints authentication
                         .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/users/sign-up").permitAll()
 
                         // Products: read permissions for both roles, write permissions only for ADMIN
-                        .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/carts/**")
-                        .hasAnyRole("ADMIN", "USER")
+                        .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/carts/**").hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.POST, "/api/products/**", "/api/carts/**").hasAnyRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/products/**", "/api/carts/**").hasAnyRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/products/**", "/api/carts/**").hasAnyRole("ADMIN")

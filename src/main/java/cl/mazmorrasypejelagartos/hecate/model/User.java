@@ -43,8 +43,9 @@ public class User implements UserDetails {
     private String password;
 
     @Enumerated(EnumType.STRING)
+    @Builder.Default
     @Column(nullable = false, length = 16)
-    private Role role;
+    private Role role = Role.ROLE_USER;
 
     @Column(name = "first_name", length = 16)
     private String firstName;
