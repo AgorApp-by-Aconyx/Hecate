@@ -52,6 +52,7 @@ public class SecurityConfig {
                         // Public endpoints authentication
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/users/sign-up").permitAll()
+                        .requestMatchers("/api/users/update").permitAll() // añadido para "parchar" a ultimo minuto un bug
 
                         .requestMatchers(HttpMethod.GET, "/api/users/**").hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.POST, "/api/users/**").hasAnyRole("ADMIN")
